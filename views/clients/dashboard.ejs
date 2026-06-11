@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Client Dashboard</title>
+</head>
+<body>
+  <h2>Welcome, <%= client.name %></h2>
+
+  <h3>Your Invoices:</h3>
+  <ul>
+    <% invoices.forEach(invoice => { %>
+      <li>
+        Amount: ₹<%= invoice.amount %> | 
+        Date: <%= invoice.date.toDateString() %> | 
+        Status: <%= invoice.status %> | 
+        Description: <%= invoice.description %>
+      </li>
+    <% }) %>
+  </ul>
+
+  <a href="/logout-client">Logout</a>
+</body>
+</html>

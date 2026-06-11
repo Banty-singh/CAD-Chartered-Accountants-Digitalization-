@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Invoices</title>
+    <style>
+        * {
+            box-sizing: border-box 
+            margin: 0 
+            padding: 0 
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif 
+            background: linear-gradient(135deg, #e6e9f0 0%, #eef1f5 100%) 
+            color: #1a202c 
+            line-height: 1.6 
+            padding: 2rem 
+        }
+
+        .container {
+            max-width: 900px 
+            margin: 0 auto 
+            padding: 2rem 
+            background: white 
+            border-radius: 16px 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) 
+            transition: transform 0.3s ease 
+        }
+
+        .container:hover {
+            transform: translateY(-5px) 
+        }
+         .btnsFora {
+    display: inline-block 
+    padding: 10px 20px 
+    background-color: #28a745  /* Green */
+    color: #fff 
+    text-decoration: none 
+    border-radius: 6px 
+    font-size: 16px 
+    font-weight: bold 
+    transition: background-color 0.3s ease, transform 0.2s ease 
+  }
+
+  .btnsFora:hover {
+    background-color: #218838  /* Darker green */
+    transform: translateY(-2px) 
+  }
+
+  .btnsFora:active {
+    background-color: #1e7e34 
+    transform: translateY(0) 
+  }
+        h2 {
+            font-size: 2rem 
+            font-weight: 700 
+            color: #2d3748 
+            margin-bottom: 1.5rem 
+            text-align: center 
+        }
+
+        p.no-invoices {
+            font-size: 1.1rem 
+            color: #718096 
+            text-align: center 
+            margin-bottom: 1.5rem 
+        }
+
+        ul {
+            list-style: none 
+            padding: 0 
+        }
+
+        li {
+            padding: 1rem 
+            border-radius: 8px 
+            margin-bottom: 1rem 
+            background-color: #f7fafc 
+            transition: all 0.3s ease 
+            font-size: 1.1rem 
+        }
+
+        li:hover {
+            background-color: #edf2f7 
+            transform: translateY(-2px) 
+        }
+
+        li strong {
+            color: #2d3748 
+            font-weight: 600 
+        }
+
+        li span.amount {
+            color: #38b2ac 
+            margin-left: 0.5rem 
+        }
+
+        li span.status {
+            color: #38b2ac 
+            font-weight: 500 
+            margin-left: 0.5rem 
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem 
+                margin: 1rem 
+            }
+
+            h2 {
+                font-size: 1.5rem 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Invoices for <%= client.name %></h2>
+
+        <% if (invoices.length === 0) { %>
+            <p class="no-invoices">No invoices found for this client.</p>
+        <% } else { %>
+            <ul>
+                <% invoices.forEach(invoice => { %>
+                    <li>
+                        <strong>Date:</strong> <%= invoice.date.toDateString() %> | 
+                        <strong>Amount:</strong> <span class="amount">₹<%= invoice.amount %></span> | 
+                        <strong>Status:</strong> <span class="status"><%= invoice.status %></span>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } %>
+        <a href="/client-login/login" class="btnsFora">Client Details</a>
+    </div>
+</body>
+</html>

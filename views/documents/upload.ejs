@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head><title>Upload Document</title></head>
+<body>
+  <h2>Upload Document</h2>
+  <form action="/clients/<%= clientId %>/documents" method="POST" enctype="multipart/form-data">
+    <input type="file" name="document" required>
+    <button type="submit">Upload</button>
+  </form>
+</body>
+</html>

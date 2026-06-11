@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Client Documents</title></head>
+<body>
+  <h2>Documents</h2>
+  <ul>
+    <% documents.forEach(doc => { %>
+      <li>
+        <a href="/uploads/<%= doc.filename %>" download><%= doc.originalname %></a>
+        (Uploaded on <%= doc.uploadDate.toDateString() %>)
+    </li>
+    <% }) %>
+</ul>
+<a href="/clients"> Your clients</a>
+</body>
+</html>

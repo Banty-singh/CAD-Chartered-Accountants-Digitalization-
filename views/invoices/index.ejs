@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices for <%= client.name %></title>
+    <style>
+        * {
+            box-sizing: border-box 
+            margin: 0 
+            padding: 0 
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif 
+            background: linear-gradient(135deg, #e6e9f0 0%, #eef1f5 100%) 
+            color: #1a202c 
+            line-height: 1.6 
+            padding: 2rem 
+        }
+
+        .container {
+            max-width: 900px 
+            margin: 0 auto 
+            padding: 2rem 
+            background: white 
+            border-radius: 16px 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) 
+            transition: transform 0.3s ease 
+        }
+
+        .container:hover {
+            transform: translateY(-5px) 
+        }
+
+        h2 {
+            font-size: 2rem 
+            font-weight: 700 
+            color: #2d3748 
+            margin-bottom: 1.5rem 
+            text-align: center 
+        }
+
+        .nav-buttons {
+            display: flex 
+            gap: 1rem 
+            margin-bottom: 1.5rem 
+            justify-content: center 
+            flex-wrap: wrap 
+        }
+
+        .nav-buttons a {
+            padding: 0.75rem 1.5rem 
+            background-color: #38b2ac 
+            color: white 
+            border: none 
+            border-radius: 8px 
+            font-size: 1rem 
+            font-weight: 500 
+            text-decoration: none 
+            transition: all 0.3s ease 
+            text-transform: uppercase 
+        }
+
+        .nav-buttons a:hover {
+            background-color: #319795 
+            transform: translateY(-2px) 
+        }
+
+        .nav-buttons .back-btn {
+            background-color: #3182ce 
+        }
+
+        .nav-buttons .back-btn:hover {
+            background-color: #2b6cb0 
+        }
+
+        .invoices-table {
+            width: 100% 
+            border-collapse: separate 
+            border-spacing: 0 1rem 
+        }
+
+        .invoices-table li {
+            display: grid 
+            grid-template-columns: 1fr 2fr 1fr 1fr 
+            padding: 1rem 
+            border-radius: 8px 
+            background-color: #f7fafc 
+            transition: all 0.3s ease 
+            font-size: 1.1rem 
+            align-items: center 
+        }
+
+        .invoices-table li:hover {
+            background-color: #edf2f7 
+            transform: translateY(-2px) 
+        }
+
+        .invoices-table li strong {
+            color: #2d3748 
+            font-weight: 600 
+        }
+
+        .invoices-table li .status {
+            color: #38b2ac 
+            font-weight: 500 
+            text-align: center 
+        }
+
+        .invoices-table li .date {
+            text-align: right 
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem 
+                margin: 1rem 
+            }
+
+            h2 {
+                font-size: 1.5rem 
+            }
+
+            .nav-buttons {
+                flex-direction: column 
+                align-items: stretch 
+            }
+
+            .nav-buttons a {
+                text-align: center 
+            }
+
+            .invoices-table li {
+                grid-template-columns: 1fr 
+                grid-template-rows: repeat(4, auto) 
+                text-align: left 
+            }
+
+            .invoices-table li .date {
+                text-align: left 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Invoices for <%= client.name %></h2>
+
+        <div class="nav-buttons">
+            <a href="/clients/<%= client._id %>/invoices/new">Add New Invoice</a>
+            <a href="/clients" class="back-btn">Back to Clients</a>
+        </div>
+
+        <ul class="invoices-table">
+            <% invoices.forEach(invoice => { %>
+                <li>
+                    <span>₹<strong>Amount: </strong><%= invoice.amount %></span>
+                    <span><strong>Description: </strong>  <%= invoice.description || "No description" %></span>
+                    <span class="status"><strong>Status: </strong> <%= invoice.status %></span>
+                    <span class="date"><%= invoice.date.toDateString() %></span>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+</body>
+</html>
